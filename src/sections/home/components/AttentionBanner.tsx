@@ -86,7 +86,7 @@ export default function AttentionBanner({ pendingTasks }: Props) {
 
               {hasData ? (
                 <Chip
-                  label={`${reviewCount} ${t('badge')}`}
+                  label={t('badge', { count: reviewCount })}
                   size="small"
                   sx={{
                     bgcolor: '#FEE2E2',
@@ -123,7 +123,7 @@ export default function AttentionBanner({ pendingTasks }: Props) {
               }}
             >
               {hasData
-                ? `توجد ${reviewCount} دورة تم إرسالها من المحاضرين تتطلب اعتماد الإدارة الفني والأكاديمي قبل النشر الفوري للطلاب عبر تطبيق الهاتف.`
+                ? t('description', { count: reviewCount })
                 : 'No data from backend'}
             </Typography>
           </Box>

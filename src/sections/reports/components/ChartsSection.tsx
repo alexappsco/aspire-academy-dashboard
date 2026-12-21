@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Grid from '@mui/material/Grid';
@@ -10,6 +10,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
 import Chart, { type ApexChartProps } from 'src/components/chart';
+import { formatMonth } from 'src/utils/format-month';
 import type { DashboardStudentsOverview, DashboardCourseStatusItem } from 'src/types/dashboard';
 
 const PRIMARY = '#00A980';
@@ -24,6 +25,7 @@ interface Props {
 
 export default function ChartsSection({ studentsOverview, courseStatusDistribution }: Props) {
   const tGrowth = useTranslations('Reports.analytics.student_growth');
+  const locale = useLocale();
   const tStatus = useTranslations('Reports.analytics.course_status');
 
   const hasOverview = studentsOverview !== undefined;
@@ -64,7 +66,7 @@ export default function ChartsSection({ studentsOverview, courseStatusDistributi
   };
 
   const monthlyLabels = hasOverview
-    ? studentsOverview.monthlyNewStudents.map((m) => m.label)
+    ? studentsOverview.monthlyNewStudents.map((m) => formatMonth(m.month, locale))
     : [];
   const monthlyData = hasOverview
     ? studentsOverview.monthlyNewStudents.map((m) => m.count)
@@ -212,8 +214,8 @@ export default function ChartsSection({ studentsOverview, courseStatusDistributi
               <Typography variant="body2" sx={{ color: '#6B7280', fontSize: 11.5 }}>
                 {tGrowth('subtitle', { count: String(hasOverview ? studentsOverview.newStudentsThisMonth : 0) })}{' '}
                 {hasOverview && studentsOverview.newStudentsGrowthPercent != null && (
-                  <Box component="span" sx={{ color: PRIMARY, fontWeight: 700 }}>
-                    {tGrowth('growth', { percent: String(Math.abs(studentsOverview.newStudentsGrowthPercent)) })}
+                  <Box component="span" sx={{ color: studentsOverview.newStudentsGrowthPercent < 0 ? '#E63946' : PRIMARY, fontWeight: 700 }}>
+                    {tGrowth('growth', { percent: `${studentsOverview.newStudentsGrowthPercent > 0 ? '+' : ''}${studentsOverview.newStudentsGrowthPercent}` })}
                   </Box>
                 )}
               </Typography>

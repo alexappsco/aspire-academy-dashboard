@@ -11,6 +11,7 @@ import Grid from '@mui/material/Grid';
 
 import Iconify from 'src/components/iconify';
 import Chart, { ApexChartProps } from 'src/components/chart';
+import { formatMonth } from 'src/utils/format-month';
 import type { DashboardStudentsOverview } from 'src/types/dashboard';
 
 interface Props {
@@ -25,8 +26,8 @@ export default function StudentsOverviewChart({ studentsOverview }: Props) {
   const hasData = studentsOverview !== undefined && studentsOverview.monthlyNewStudents?.length > 0;
 
   const categories = hasData
-    ? studentsOverview.monthlyNewStudents.map((item) => item.label)
-    : ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'];
+    ? studentsOverview.monthlyNewStudents.map((item) => formatMonth(item.month, locale))
+    : [1, 2, 3, 4, 5, 6].map((month) => formatMonth(month, locale));
 
   const seriesData = hasData
     ? studentsOverview.monthlyNewStudents.map((item) => item.count)

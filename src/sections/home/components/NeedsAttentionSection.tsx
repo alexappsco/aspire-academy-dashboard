@@ -31,7 +31,7 @@ export default function NeedsAttentionSection({ pendingTasks }: Props) {
       circleColor: '#2563EB',
       title: t('card_1.title'),
       desc: hasData
-        ? `${pendingTasks.coursesPendingReview} دورة تم إرسالها من المحاضرين وتحتاج إلى مراجعة وتدقيق المحتوى الطبي.`
+        ? t('card_1.description', { count: pendingTasks.coursesPendingReview })
         : 'No data from backend',
       action: t('card_1.action'),
       actionHref: '/courses?status=pending',
@@ -48,7 +48,7 @@ export default function NeedsAttentionSection({ pendingTasks }: Props) {
       circleColor: '#D97706',
       title: t('card_2.title'),
       desc: hasData
-        ? `${pendingTasks.newInstructorsPendingVerification} محاضر تم إنشاء حساباتهم مؤخراً وبانتظار اعتماد التخصص والجامعة.`
+        ? t('card_2.description', { count: pendingTasks.newInstructorsPendingVerification })
         : 'No data from backend',
       action: t('card_2.action'),
       actionHref: '/minutes-management',
@@ -65,7 +65,7 @@ export default function NeedsAttentionSection({ pendingTasks }: Props) {
       circleColor: '#DC2626',
       title: t('card_3.title'),
       desc: hasData
-        ? `${pendingTasks.rejectedCourses} دورات تحتاج إلى متابعة مع المحاضرين لتعديل ملاحظات الرفض الأكاديمية.`
+        ? t('card_3.description', { count: pendingTasks.rejectedCourses })
         : 'No data from backend',
       action: t('card_3.action'),
       actionHref: '/courses?status=rejected',

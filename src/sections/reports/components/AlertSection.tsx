@@ -79,7 +79,7 @@ export default function AlertSection({ pendingTasks }: Props) {
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 2.5 }}>
         <Typography variant="h6" sx={{ fontWeight: 800, color: '#1A1A1A', display: 'flex', alignItems: 'center', gap: 1 }}>
           <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: ORANGE, ml: 1 }} />
-          تحتاج إلى انتباهك
+          {t('badge')}
         </Typography>
         <Box
           sx={{

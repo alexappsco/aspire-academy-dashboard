@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 
 import Iconify from 'src/components/iconify';
+import { formatMonth } from 'src/utils/format-month';
 import type { DashboardSales } from 'src/types/dashboard';
 
 interface Props {
@@ -301,7 +302,7 @@ export default function SalesRevenueCard({ sales }: Props) {
                           fontWeight: isLast ? 800 : 600,
                         }}
                       >
-                        {bar.label}
+                        {formatMonth(bar.month, locale)}
                       </Typography>
                     </Stack>
                   );
