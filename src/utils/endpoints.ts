@@ -193,6 +193,7 @@ export const endpoints = {
     deactivate: (id: string) => `/admin/students/${id}/deactivate`,
     allowAnyDevice: (id: string) => `/admin/students/${id}/any-device/enable`,
     disallowAnyDevice: (id: string) => `/admin/students/${id}/any-device/disable`,
+    resetDevice: (id: string) => `/admin/students/${id}/reset-device`,
     activateCourse: (id: string, courseId: string) => `/admin/students/${id}/courses/${courseId}/activate`,
     deactivateCourse: (id: string, courseId: string) => `/admin/students/${id}/courses/${courseId}/deactivate`,
   },

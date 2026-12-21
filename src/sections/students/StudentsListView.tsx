@@ -15,6 +15,7 @@ import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import Switch from '@mui/material/Switch';
+import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import Checkbox from '@mui/material/Checkbox';
 import Menu from '@mui/material/Menu';
@@ -37,6 +38,7 @@ import {
   activateStudent,
   deactivateStudent,
   setStudentAnyDevice,
+  resetStudentDevice,
   bulkDeleteStudents,
   bulkActivateStudents,
   bulkDeactivateStudents,
@@ -193,6 +195,16 @@ export default function StudentsListView() {
       toast.success(next ? t('messages.any_device_on') : t('messages.any_device_off'));
     } else {
       toast.error(res.error || t('messages.any_device_error'));
+    }
+  };
+
+  const handleResetDevice = async (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const res = await resetStudentDevice(id);
+    if (res.success) {
+      toast.success(t('messages.device_reset_success'));
+    } else {
+      toast.error(res.error || t('messages.device_reset_error'));
     }
   };
 
@@ -481,6 +493,16 @@ export default function StudentsListView() {
           >
             {allowed ? t('any_device_on') : t('any_device_off')}
           </Typography>
+          <Tooltip title={t('reset_device')}>
+            <IconButton
+              size="small"
+              aria-label={t('reset_device')}
+              sx={{ color: '#2563EB' }}
+              onClick={(e) => handleResetDevice(row.id, e)}
+            >
+              <Iconify icon="solar:restart-bold" width={18} />
+            </IconButton>
+          </Tooltip>
         </Stack>
       );
     },

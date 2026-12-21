@@ -1740,7 +1740,9 @@
       "course_status_error": "An error occurred while updating course status",
       "any_device_on": "The student can now log in from any device.",
       "any_device_off": "The student is locked to one device again (bound on their next login).",
-      "any_device_error": "Couldn't update the device setting."
+      "any_device_error": "Couldn't update the device setting.",
+      "device_reset_success": "The student's device was reset. They can log in from a new device.",
+      "device_reset_error": "Couldn't reset the device."
     },
     "details": {
       "breadcrumb_students": "Students Management",
@@ -1882,7 +1884,8 @@
       "btn_reject": "Reject"
     },
     "any_device_on": "Any device",
-    "any_device_off": "One device"
+    "any_device_off": "One device",
+    "reset_device": "Reset device"
   },
   "Reports": {
     "title": "Reports",
