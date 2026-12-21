@@ -1740,7 +1740,9 @@
       "course_status_error": "حدث خطأ أثناء تعديل حالة الدورة",
       "any_device_on": "يمكن للطالب الآن تسجيل الدخول من أي جهاز.",
       "any_device_off": "تم قفل الطالب على جهاز واحد مرة أخرى (يُربط عند تسجيل الدخول التالي).",
-      "any_device_error": "تعذر تحديث إعداد الجهاز."
+      "any_device_error": "تعذر تحديث إعداد الجهاز.",
+      "device_reset_success": "تمت إعادة تعيين جهاز الطالب. يمكنه تسجيل الدخول من جهاز جديد.",
+      "device_reset_error": "تعذر إعادة تعيين الجهاز."
     },
     "details": {
       "breadcrumb_students": "إدارة الطلاب",
@@ -1882,7 +1884,8 @@
       "btn_reject": "رفض"
     },
     "any_device_on": "أي جهاز",
-    "any_device_off": "جهاز واحد"
+    "any_device_off": "جهاز واحد",
+    "reset_device": "إعادة تعيين الجهاز"
   },
   "Reports": {
     "title": "التقارير",

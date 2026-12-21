@@ -164,6 +164,26 @@ export async function setStudentAnyDevice(
   }
 }
 
+// ── Reset the device a student is bound to ─────────────────
+
+export async function resetStudentDevice(id: string): Promise<ApiSingleResponse<null>> {
+  try {
+    const res = await postData<null, undefined>(endpoints.students.resetDevice(id), undefined);
+
+    if ('success' in res && res.success) {
+      return { success: true, data: null };
+    }
+
+    const errorMsg = 'error' in res ? (res as { error: string }).error : 'Failed to reset device';
+    return { success: false, error: errorMsg };
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Failed to reset device',
+    };
+  }
+}
+
 // ── Deactivate Student ─────────────────────────────────────
 
 export async function deactivateStudent(
