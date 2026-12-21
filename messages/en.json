@@ -1505,12 +1505,14 @@
       "quick_course": "Quick Course"
     },
     "attention_banner": {
-      "badge": "24 Pending Approval",
+      "badge": "{count} Pending Approval",
       "title": "Academic Courses Review",
-      "description": "There are 24 courses submitted by lecturers requiring administrative and academic approval prior to direct mobile app publication.",
+      "description": "There are {count} courses submitted by lecturers requiring administrative and academic approval prior to direct mobile app publication.",
       "review_now": "Review Now"
     },
     "kpi": {
+      "rejected_courses": "Rejected Courses",
+      "rejected": "Rejected",
       "total_students": "Total Students",
       "total_lecturers": "Total Lecturers",
       "total_courses": "Total Courses",
@@ -1528,21 +1530,21 @@
       "card_1": {
         "count": "24",
         "title": "Courses Pending Review",
-        "description": "Courses submitted by lecturers requiring medical content review and auditing.",
+        "description": "{count} courses submitted by lecturers requiring medical content review and auditing.",
         "action": "Review Courses",
         "badge": "Top Priority"
       },
       "card_2": {
         "count": "18",
         "title": "New Lecturers",
-        "description": "Lecturers whose accounts were recently created and await specialty and university approval.",
+        "description": "{count} lecturers whose accounts were recently created and await specialty and university approval.",
         "action": "View Lecturers",
         "badge": "Pending Verification"
       },
       "card_3": {
         "count": "7",
         "title": "Rejected Courses",
-        "description": "Courses requiring follow-up with lecturers to adjust academic feedback.",
+        "description": "{count} courses requiring follow-up with lecturers to adjust academic feedback.",
         "action": "View Courses",
         "badge": "Follow Notes"
       }
@@ -1923,7 +1925,7 @@
       "student_growth": {
         "title": "Student Registration Growth",
         "subtitle": "{count} new students during the selected period",
-        "growth": "+{percent}% vs previous period",
+        "growth": "{percent}% vs previous period",
         "filter": "Last 30 Days"
       },
       "course_status": {

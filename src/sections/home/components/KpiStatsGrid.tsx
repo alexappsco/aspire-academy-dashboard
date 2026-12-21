@@ -89,9 +89,9 @@ export default function KpiStatsGrid({ statCards }: Props) {
     },
     {
       id: 'rejected_courses',
-      title: 'الدورات المرفوضة',
+      title: t('rejected_courses'),
       value: statCards ? statCards.rejectedCourses.toLocaleString() : 'No data from backend',
-      badge: statCards && statCards.rejectedCourses > 0 ? 'مرفوضة' : undefined,
+      badge: statCards && statCards.rejectedCourses > 0 ? t('rejected') : undefined,
       badgeColor: '#DC2626',
       valueColor: statCards && statCards.rejectedCourses > 0 ? '#DC2626' : '#0F172A',
       subtitle: t('vs_last_month'),

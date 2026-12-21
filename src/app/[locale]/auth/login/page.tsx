@@ -26,8 +26,8 @@ export default function LoginPage() {
   const { success, error: toastError } = useToast();
 
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("admin@aspire.com");
-  const [password, setPassword] = useState("Secret@1234");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
@@ -88,7 +88,15 @@ export default function LoginPage() {
           >
             {t("title")}
           </Typography>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+          <Box
+            component="form"
+            noValidate
+            onSubmit={(e: React.FormEvent) => {
+              e.preventDefault();
+              if (!loading) void handleLogin();
+            }}
+            sx={{ display: "flex", flexDirection: "column", gap: 3 }}
+          >
             <TextField
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -163,7 +171,7 @@ export default function LoginPage() {
             </Box>
 
             <Button
-              onClick={handleLogin}
+              type="submit"
               disabled={loading}
               sx={{
                 bgcolor: "#ebedef",
